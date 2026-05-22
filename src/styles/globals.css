@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --black:        #0a0a0a;
+  --black-soft:   #111111;
+  --black-card:   #161616;
+  --black-hover:  #1a1a14;
+  --gold:         #C9A84C;
+  --gold-light:   #e2c06e;
+  --gold-dim:     #8a6d2e;
+  --gold-faint:   rgba(201,168,76,0.08);
+  --gold-border:  rgba(201,168,76,0.18);
+  --white:        #ffffff;
+  --white-dim:    #e8e4dc;
+  --gray-mid:     #c8c2b4;
+  --gray-dark:    rgba(200,194,180,0.45);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Jost', sans-serif;
+
+  --section-px: clamp(24px, 6vw, 80px);
+  --section-py: clamp(64px, 8vw, 112px);
+
+  --radius-sm: 2px;
+  --transition: 0.25s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: var(--font-body); }
+img { display: block; max-width: 100%; }
+ul { list-style: none; }
+
+::selection {
+  background: var(--gold);
+  color: var(--black);
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); }
