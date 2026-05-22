@@ -1,0 +1,61 @@
+.section {
+  padding: var(--section-py) var(--section-px);
+  background: var(--black-soft);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 56px;
+}
+.card {
+  background: var(--black-card);
+  border: 1px solid rgba(201,168,76,0.1);
+  padding: 36px 32px;
+  transition: border-color var(--transition);
+}
+.card:hover { border-color: rgba(201,168,76,0.3); }
+.quote {
+  font-family: var(--font-display);
+  font-size: 64px;
+  color: var(--gold);
+  line-height: 0.7;
+  margin-bottom: 18px;
+  opacity: 0.55;
+}
+.stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 14px;
+}
+.stars span { color: var(--gold); font-size: 14px; }
+.text {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  color: var(--white-dim);
+  line-height: 1.8;
+  font-style: italic;
+  font-weight: 400;
+  margin-bottom: 26px;
+}
+.author strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.author span {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 300;
+}
+.disclaimer {
+  text-align: center;
+  margin-top: 44px;
+  font-size: 11px;
+  color: rgba(200,194,180,0.35);
+  letter-spacing: 0.06em;
+}
