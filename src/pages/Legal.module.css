@@ -1,0 +1,45 @@
+.page {
+  padding-top: 120px;
+  padding-bottom: var(--section-py);
+  background: var(--black);
+  min-height: 100vh;
+}
+.wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 var(--section-px);
+}
+.label {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.1;
+}
+.line {
+  width: 48px; height: 1px;
+  background: var(--gold);
+  margin: 20px 0 36px;
+}
+.body { }
+.body p {
+  font-size: 15px;
+  color: var(--gray-mid);
+  line-height: 1.85;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+.body h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--white);
+  margin: 36px 0 12px;
+}
