@@ -42,6 +42,8 @@ export default function Contact() {
   const [form, setForm] = useState({ fname: '', lname: '', phone: '', email: '', area: '', message: '' });
   const [errors, setErrors] = useState({});
   const [success, setSuccess] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState('');
 
   const update = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
 
@@ -54,14 +56,37 @@ export default function Contact() {
     return errs;
   };
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
+    if (sending) return;
     const errs = validate();
     if (Object.keys(errs).length) { setErrors(errs); return; }
     setErrors({});
-    setSuccess(true);
-    setForm({ fname: '', lname: '', phone: '', email: '', area: '', message: '' });
-    setTimeout(() => setSuccess(false), 6000);
+    setSendError('');
+    setSending(true);
+    try {
+      const res = await fetch(SITE.formspreeEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: `${form.fname} ${form.lname}`.trim(),
+          phone: form.phone,
+          email: form.email,
+          practiceArea: form.area || 'Not specified',
+          message: form.message,
+          _replyto: form.email,
+          _subject: `New consultation request from ${form.fname} ${form.lname}`,
+        }),
+      });
+      if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
+      setSuccess(true);
+      setForm({ fname: '', lname: '', phone: '', email: '', area: '', message: '' });
+      setTimeout(() => setSuccess(false), 6000);
+    } catch {
+      setSendError(`Sorry, your request could not be sent. Please call us at ${SITE.phone} or email ${SITE.email}.`);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -130,7 +155,10 @@ export default function Contact() {
             <p className={styles.disclaimer}>
               Submitting this form does not create an attorney-client relationship. Do not send confidential or time-sensitive information through this form.
             </p>
-            <Button type="submit" variant="primary" fullWidth>Submit Request →</Button>
+            <Button type="submit" variant="primary" fullWidth disabled={sending}>
+              {sending ? 'Sending…' : 'Submit Request →'}
+            </Button>
+            {sendError && <div className={styles.sendError} role="alert">{sendError}</div>}
             {success && (
               <div className={styles.success}>
                 ✓ Thank you. We will contact you within one business day to schedule your consultation.

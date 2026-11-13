@@ -55,3 +55,8 @@
 .ghost:hover { color: var(--gold-light); }
 
 .full { width: 100%; }
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

@@ -3,12 +3,14 @@ export const SITE = {
   shortName: 'Amintaheri Law',
   tagline: 'Strategic Advocacy. Real Results.',
   phone: '(858) 585-0198',
-  phoneHref: 'tel:+1XXXXXXXXXX',
+  phoneHref: 'tel:+18585850198',
   email: 'kamyarun@gmail.com',
   address: ' 1670 Kettner Blvd 218, San Diego, CA 92101',
   city: 'San Diego, California',
   hours: 'Mon - Fri: 9:00 AM - 6:00 PM',
   hoursExtra: 'Weekends: By Appointment',
+  // Formspree endpoint for the contact form, e.g. 'https://formspree.io/f/abcdwxyz'
+  formspreeEndpoint: 'https://formspree.io/f/xjywgope',
 };
 
 export const NAV_LINKS = [
